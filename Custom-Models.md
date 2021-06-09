@@ -31,9 +31,8 @@ An important thing we lose by moving away from pydantic is at-runtime response v
 ### Code Changes
 Functionally this actually doesn't require too many code changes outside of the sqlalchemy backend which will have to be refactored.  It requires:
 1. Replace stac-pydantic in the request/response signatures of `stac_fastapi.types.core.BaseCoreClient` methods with build in types (ex. `Dict[str, Any]`).
-2. Rip out `_create_request_model` (https://github.com/stac-utils/stac-fastapi/blob/8d51f6db0d8679dba966e7e61712a2b58e242267/stac_fastapi/api/stac_fastapi/api/app.py#L95-L96), it will no longer be needed.
-3. Small refactor to how the API layer passes data to the backend for transaction endpoints and bulk transaction extension (https://github.com/stac-utils/stac-fastapi/blob/8d51f6db0d8679dba966e7e61712a2b58e242267/stac_fastapi/api/stac_fastapi/api/routes.py#L29-L35).
-4. Break up route registration into individual components, making it easier to customize a single endpoint and expose route-level kwargs to the caller (https://github.com/stac-utils/stac-fastapi/blob/master/stac_fastapi/api/stac_fastapi/api/app.py#L78-L184).
+2. Small refactor to how the API layer passes data to the backend for transaction endpoints and bulk transaction extension (https://github.com/stac-utils/stac-fastapi/blob/8d51f6db0d8679dba966e7e61712a2b58e242267/stac_fastapi/api/stac_fastapi/api/routes.py#L29-L35).
+3. Break up route registration into individual components, making it easier to customize a single endpoint and expose route-level kwargs to the caller (https://github.com/stac-utils/stac-fastapi/blob/master/stac_fastapi/api/stac_fastapi/api/app.py#L78-L184).
 
 Refactoring the sqlalchemy backend should be a good way to verify if these changes are working as intended.
 
